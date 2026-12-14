@@ -65,7 +65,7 @@ LevelDB database.
                                     filter; the default of 0 means that no bloom
                                     filter will be used
       :param callable comparator: a custom comparator callable that takes two
-                                  byte strings and returns an integer
+                                  arbitrary byte strings and returns an integer
       :param bytes comparator_name: name for the custom comparator
 
 
@@ -283,6 +283,9 @@ Prefixed database
 .. py:class:: PrefixedDB
 
    A :py:class:`DB`-like object that transparently prefixes all database keys.
+
+   Note: due to the way key prefixes are implemented, :py:class:`PrefixedDB`
+   only works reliably when the default DB comparator is used.
 
    Do not instantiate directly; use :py:meth:`DB.prefixed_db` instead.
 
