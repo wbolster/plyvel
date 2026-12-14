@@ -77,9 +77,14 @@ If you see an ``ImportError`` complaining about undefined symbols, e.g.
    ImportError: ./plyvel.so: undefined symbol: _ZN7leveldb10WriteBatch5ClearEv
 
 …then the installer (actually, the linker) was unable to find the LevelDB
-library on your system when building Plyvel. Install LevelDB or set the proper
-environment variables for the compiler and linker and try ``pip install
---upgrade --force-reinstall plyvel``.
+library on your system when building Plyvel. Install LevelDB or point the
+compiler and linker to its header and library directories using environment
+variables such as ``CPATH`` (or ``CFLAGS`` and ``CPPFLAGS`` with
+``-I<includedir>``) and ``LIBRARY_PATH`` (or ``LDFLAGS`` with ``-L<libdir>``),
+then reinstall without reusing a cached wheel::
+
+   (envname) $ CPATH=/path/to/leveldb/include LIBRARY_PATH=/path/to/leveldb/lib \
+       pip install --no-cache-dir --force-reinstall plyvel
 
 
 .. rubric:: Next steps
