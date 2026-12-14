@@ -501,6 +501,15 @@ exceptions, since there is no proper way to recover from those. If an exception
 happens nonetheless, Plyvel will print the traceback to `stderr` and immediately
 abort your program to avoid database corruption.
 
+Custom comparator callables must also accept any byte string without raising
+an exception, even when stored keys follow a structured encoding (such as
+MsgPack or JSON). Plyvel operations such as `prefix` iterators on
+:py:meth:`DB.iterator` and :py:class:`PrefixedDB` construct synthetic boundary
+keys by incrementing byte strings, which can produce arbitrary byte strings that
+do not match the key encoding and assume standard bytewise ordering. For this
+reason, `prefix` iterators and :py:class:`PrefixedDB` only work reliably with
+the default LevelDB comparator.
+
 A final thing to keep in mind is that custom comparators written in Python come
 with a considerable performance impact. Experiments with simple Python
 comparator functions like the example above show a 4× slowdown for bulk writes
